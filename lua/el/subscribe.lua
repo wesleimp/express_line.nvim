@@ -1,6 +1,6 @@
-local helper = require "el.helper"
-local log = require "el.log"
-local meta = require "el.meta"
+local helper = require("el.helper")
+local log = require("el.log")
+local meta = require("el.meta")
 
 -- TODO:
 -- Should not error when the variable doesn't exist

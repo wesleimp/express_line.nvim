@@ -39,7 +39,7 @@ local buf_lookups = {
   end,
 
   lsp = function(buffer)
-    return #vim.lsp.get_clients { bufnr = buffer.bufnr } > 0
+    return #vim.lsp.get_clients({ bufnr = buffer.bufnr }) > 0
   end,
 
   is_active = function(buffer)

@@ -1,5 +1,5 @@
-local log = require "el.log"
-local processor = require "el.processor"
+local log = require("el.log")
+local processor = require("el.processor")
 
 local sections = {}
 

@@ -1,4 +1,4 @@
-local meta = require "el.meta"
+local meta = require("el.meta")
 
 local processor = {}
 

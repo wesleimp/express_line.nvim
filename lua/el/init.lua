@@ -1,10 +1,10 @@
-local builtin = require "el.builtin"
-local extensions = require "el.extensions"
-local log = require "el.log"
-local meta = require "el.meta"
-local processor = require "el.processor"
-local sections = require "el.sections"
-local subscribe = require "el.subscribe"
+local builtin = require("el.builtin")
+local extensions = require("el.extensions")
+local log = require("el.log")
+local meta = require("el.meta")
+local processor = require("el.processor")
+local sections = require("el.sections")
+local subscribe = require("el.subscribe")
 
 ---@class el.Item
 --- Is a function that takes (window, buffer) -> string
@@ -56,7 +56,7 @@ local get_new_windows_table = function()
           log.debug("Generating statusline for:", win_id, bufnr)
 
           if not el.statusline_generator then
-            log.debug "No statusline_generator for now"
+            log.debug("No statusline_generator for now")
             return function()
               return ""
             end
@@ -110,10 +110,10 @@ local default_statusline_generator = function(--[[ win_id ]])
     extensions.mode,
     sections.split,
     builtin.file,
-    sections.collapse_builtin {
+    sections.collapse_builtin({
       " ",
       builtin.modified_flag,
-    },
+    }),
     sections.split,
     function(window, buffer)
       return require("el.plugins.lsp_status").segment(window, buffer)
@@ -129,12 +129,12 @@ local default_statusline_generator = function(--[[ win_id ]])
     " : ",
     builtin.column,
     "]",
-    sections.collapse_builtin {
+    sections.collapse_builtin({
       "[",
       builtin.help_list,
       builtin.readonly_list,
       "]",
-    },
+    }),
     builtin.filetype,
   }
 end

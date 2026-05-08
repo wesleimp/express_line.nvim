@@ -1,12 +1,12 @@
 local modes = require("el.data").modes
 local mode_highlights = require("el.data").mode_highlights
-local sections = require "el.sections"
+local sections = require("el.sections")
 
 local extensions = {}
 
-local git_insertions = vim.regex [[\(\d\+\)\( insertions\)\@=]]
-local git_changed = vim.regex [[\(\d\+\)\( file changed\)\@=]]
-local git_deletions = vim.regex [[\(\d\+\)\( deletions\)\@=]]
+local git_insertions = vim.regex([[\(\d\+\)\( insertions\)\@=]])
+local git_changed = vim.regex([[\(\d\+\)\( file changed\)\@=]])
+local git_deletions = vim.regex([[\(\d\+\)\( deletions\)\@=]])
 
 local parse_shortstat_output = function(s)
   local result = {}
@@ -111,7 +111,7 @@ end
 
 extensions.git_icon = function(_, buffer)
   local ok, icon = pcall(function()
-    return require("nvim-web-devicons").get_icon ".gitattributes"
+    return require("nvim-web-devicons").get_icon(".gitattributes")
   end)
   return ok and icon or ""
 end

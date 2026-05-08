@@ -1,4 +1,4 @@
-local meta = require "el.meta"
+local meta = require("el.meta")
 
 local helper = {}
 
@@ -90,7 +90,7 @@ local async_setter = function(association)
       helper.__clear_timer(timer_index)
     end
 
-    _running_timers[timer_index] = { started_at = vim.fn.strftime "%c", timer = timer }
+    _running_timers[timer_index] = { started_at = vim.fn.strftime("%c"), timer = timer }
 
     timer:start(
       0,
@@ -119,7 +119,7 @@ local async_setter = function(association)
   end
 end
 
-helper.async_win_setter = async_setter "win"
-helper.async_buf_setter = async_setter "buf"
+helper.async_win_setter = async_setter("win")
+helper.async_buf_setter = async_setter("buf")
 
 return helper
